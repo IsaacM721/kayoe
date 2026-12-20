@@ -21,7 +21,10 @@ const {
 } = Astro.props;
 
 const fullTitle = `${title} | Kayoe Excursiones`;
-const canonicalURL = canonical ? `${siteUrl}${canonical}` : `${siteUrl}${Astro.url.pathname}`;
+// Cloudflare Pages serves each page at its folder address (/servicios/) and redirects /servicios there,
+// so the canonical always ends in a slash: a canonical that redirects keeps the page out of Google.
+const canonicalPath = canonical ?? Astro.url.pathname;
+const canonicalURL = `${siteUrl}${canonicalPath === '/' ? '/' : canonicalPath.replace(/\/?$/, '/')}`;
 ---
 
 <!doctype html>
