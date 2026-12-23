@@ -9,7 +9,7 @@ const { testimonial: t } = Astro.props;
 ---
 
 <article class="testimonial-card">
-  <div class="testimonial-card__stars" aria-label={`${t.rating} de 5 estrellas`}>
+  <div class="testimonial-card__stars" role="img" aria-label={`${t.rating} de 5 estrellas`}>
     {Array.from({ length: t.rating }).map(() => (
       <i class="ph-fill ph-star" aria-hidden="true"></i>
     ))}
@@ -91,11 +91,11 @@ const { testimonial: t } = Astro.props;
   flex-shrink: 0;
 }
 .testimonial-card__source--tripadvisor {
-  background: #00AF87;
+  background: #007A5E;
   color: #fff;
 }
 .testimonial-card__source--google {
-  background: #4285F4;
+  background: #1A5FC9;
   color: #fff;
 }
 </style>

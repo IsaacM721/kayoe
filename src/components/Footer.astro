@@ -24,7 +24,7 @@ const company = [
     <div class="footer__brand">
       <div class="footer__logo">
         <div class="logo-mark" style="width:42px;height:42px">
-          <img src="/logo.jpg" alt="Kayoe Excursiones Logo" class="logo-mark__img" />
+          <img src="/logo.jpg" alt="Kayoe Excursiones Logo" class="logo-mark__img" width="256" height="256" />
         </div>
         <div>
           <strong>Kayoe Excursiones</strong>
@@ -54,7 +54,7 @@ const company = [
 
     <!-- Tours -->
     <div class="footer__col">
-      <h4>Tours populares</h4>
+      <h2 class="footer__heading">Tours populares</h2>
       <ul>
         {tourLinks.map(l => (
           <li><a href={l.href}>{l.label}</a></li>
@@ -64,7 +64,7 @@ const company = [
 
     <!-- Company -->
     <div class="footer__col">
-      <h4>La empresa</h4>
+      <h2 class="footer__heading">La empresa</h2>
       <ul>
         {company.map(l => (
           <li><a href={l.href}>{l.label}</a></li>
@@ -74,7 +74,7 @@ const company = [
 
     <!-- Contact -->
     <div class="footer__col">
-      <h4>Contacto</h4>
+      <h2 class="footer__heading">Contacto</h2>
       <ul class="footer__contact">
         <li>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -179,7 +179,7 @@ const company = [
 .footer__social a:hover { background: var(--accent); color: #fff; }
 
 /* Columns */
-.footer__col h4 {
+.footer__col .footer__heading {
   color: #fff;
   font-size: .9rem;
   font-weight: 700;
@@ -220,7 +220,7 @@ const company = [
   gap: 1rem;
   padding-block: 1.25rem;
   font-size: .8rem;
-  color: rgba(255,255,255,.4);
+  color: rgba(255,255,255,.62);
 }
 .footer__payments {
   display: flex;

@@ -10,8 +10,8 @@
   --primary-light:  #0F4366;
   --accent:         #E0A526; /* Dorado Kayoe (del logo) */
   --accent-dark:    #BE8C20;
-  --accent-green:   #3FA66D; /* Verde palma (ajustado) */
-  --accent-green-dark: #307E53;
+  --accent-green:   #2E7D50; /* contraste 5:1 con blanco */ /* Verde palma (ajustado) */
+  --accent-green-dark: #24623F;
 
   /* Secondary / accent colors */
   --accent-coral:      #E8592F; /* Coral atardecer */
@@ -33,7 +33,7 @@
   /* Badges */
   --badge-eco:      #3A7D44;
   --badge-new:      #1B5E9B;
-  --badge-popular:  #E07B00;
+  --badge-popular:  #A85A00; /* contraste 5:1 con texto blanco */
   --badge-adventure:#C0392B;
   --badge-family:   #7B3FA0;
   --badge-season:   #0F766E;
@@ -144,7 +144,7 @@ p { margin-bottom: 0; }
 
 .btn--primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--primary); /* navy sobre dorado: contraste 7:1 (blanco daba 2.2:1) */
 }
 .btn--primary:hover { background: var(--accent-dark); }
 
@@ -202,9 +202,9 @@ p { margin-bottom: 0; }
   font-weight: 500;
   line-height: 1;
 }
-.pill--green     { background: #E8F5EC; color: var(--accent-green); }
+.pill--green     { background: #E8F5EC; color: #276B45; }
 .pill--turquoise { background: #E0F7F4; color: var(--accent-turquoise-dark); }
-.pill--coral     { background: #FDEAE4; color: var(--accent-coral-dark); }
+.pill--coral     { background: #FDEAE4; color: #A33B1E; }
 
 /* === ICONS (Phosphor) === */
 i[class^="ph-"], i[class*=" ph-"] {
