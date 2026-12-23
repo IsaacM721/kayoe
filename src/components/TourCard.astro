@@ -4,9 +4,11 @@ import { formatPrice, tourImageUrl, CATEGORIES } from '@/data/tours';
 
 interface Props {
   tour: Tour;
+  /** First card above the fold: load the photo right away (it is the page's LCP). */
+  eager?: boolean;
 }
 
-const { tour } = Astro.props;
+const { tour, eager = false } = Astro.props;
 
 const price   = formatPrice(tour);
 const isQuote = tour.price_type === 'quote';
@@ -47,7 +49,8 @@ const badgeLabels: Record<string, string> = {
       alt={`Tour ${tour.name_es} — Kayoe Excursiones`}
       width="400"
       height="250"
-      loading="lazy"
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
       decoding="async"
       class="tour-card__img"
     />
@@ -181,7 +184,7 @@ const badgeLabels: Record<string, string> = {
   line-height: 1;
   box-shadow: 0 1px 4px rgba(0,0,0,.25);
 }
-.booking-type-tag--instant { background: var(--accent-green); }
+.booking-type-tag--instant { background: var(--accent-green-dark); }
 .booking-type-tag--quote   { background: var(--primary); }
 
 /* Body */

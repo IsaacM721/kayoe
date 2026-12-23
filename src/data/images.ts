@@ -117,6 +117,13 @@ function localOverride(key: string): string | null {
  * Local file override → real Wikimedia photo → thematic fallback.
  */
 export function resolveImage(key: string, width = 800, _height = 500): string {
+  // Cards ask for 400 px or less: serve the 640 px WebP copy in /images/sm/ when there is one
+  // (scripts/make-small-images.py). It weighs ~10x less than the original photo.
+  if (width <= 640) {
+    try {
+      if (fs.existsSync(path.join(PUBLIC_IMAGES_DIR, 'sm', `${key}.webp`))) return `/images/sm/${key}.webp`;
+    } catch { /* fs not available — skip */ }
+  }
   const local = localOverride(key);
   if (local) return local;
   const file = WIKIMEDIA[key] ?? FALLBACK;

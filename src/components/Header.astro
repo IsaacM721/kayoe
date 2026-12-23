@@ -17,7 +17,7 @@ const currentPath = Astro.url.pathname;
     <!-- Logo -->
     <a href="/" class="header__logo" aria-label="Kayoe Excursiones — Inicio">
       <div class="logo-mark">
-        <img src="/logo.jpg" alt="Kayoe Excursiones Logo" class="logo-mark__img" />
+        <img src="/logo.jpg" alt="Kayoe Excursiones Logo" class="logo-mark__img" width="256" height="256" />
       </div>
       <span class="logo-text">Kayoe<br /><small>Excursiones</small></span>
     </a>
@@ -44,7 +44,7 @@ const currentPath = Astro.url.pathname;
   </div>
 
   <!-- Mobile drawer -->
-  <div class="header__drawer" id="mobileMenu" aria-hidden="true">
+  <div class="header__drawer" id="mobileMenu" aria-hidden="true" inert>
     <nav class="header__drawer-nav">
       {navLinks.map(link => (
         <a href={link.href} class="header__drawer-link">{link.label}</a>
@@ -201,5 +201,6 @@ btn.addEventListener('click', () => {
   btn.classList.toggle('is-open', open);
   btn.setAttribute('aria-expanded', String(open));
   drawer.setAttribute('aria-hidden', String(!open));
+  drawer.inert = !open;
 });
 </script>
